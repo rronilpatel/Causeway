@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-app: #090D16;
+  --bg-surface: #0F172A;
+  --bg-card: #1E293B;
+  --bg-card-hover: #26354A;
+  
+  --cgi-red: #E31937;
+  --cgi-red-hover: #C41230;
+  --cgi-red-glow: rgba(227, 25, 55, 0.4);
+  --cgi-red-border: rgba(227, 25, 55, 0.3);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #64748B;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(227, 25, 55, 0.5);
+
+  --status-green: #10B981;
+  --status-red: #EF4444;
+  --status-yellow: #F59E0B;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(227, 25, 55, 0.4);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cgi-red);
+}
+
+/* Glassmorphism Card Style */
+.cgi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  transition: all 0.2s ease-in-out;
+}
+.cgi-card:hover {
+  border-color: var(--border-active);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 15px var(--cgi-red-glow);
+}
+
+/* Active State Outline */
+.cgi-card-active {
+  border-color: var(--cgi-red) !important;
+  box-shadow: 0 0 15px var(--cgi-red-glow) !important;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(227, 25, 55, 0.08)) !important;
+}
+
+/* CGI Red Primary Button */
+.btn-cgi-primary {
+  background-color: var(--cgi-red);
+  color: #FFFFFF;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--cgi-red);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+  box-shadow: 0 2px 10px rgba(227, 25, 55, 0.3);
+}
+.btn-cgi-primary:hover:not(:disabled) {
+  background-color: var(--cgi-red-hover);
+  box-shadow: 0 4px 15px var(--cgi-red-glow);
+  transform: translateY(-1px);
+}
+.btn-cgi-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Secondary Button */
+.btn-cgi-secondary {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+}
+.btn-cgi-secondary:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+}
+.btn-cgi-secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Badges */
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.badge-cgi {
+  background: rgba(227, 25, 55, 0.15);
+  color: #FF4D6D;
+  border: 1px solid rgba(227, 25, 55, 0.4);
+}
+.badge-green {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34D399;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+.badge-red {
+  background: rgba(239, 68, 68, 0.15);
+  color: #F87171;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+/* Code monospace font */
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Glowing Border Header */
+.header-border {
+  border-bottom: 1px solid var(--cgi-red-border);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.footer-border {
+  border-top: 1px solid var(--cgi-red-border);
+  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.5);
+}
